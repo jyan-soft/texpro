@@ -1,0 +1,18 @@
+{
+  "skill_name": "texpro",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit main.tex for publication. Review the math typography, tables, figures, citations, and cross-references. Use the source only. Do not build or edit the manuscript.",
+      "expected_output": "List OKs, issues, and pending checks. State what was checked and what evidence was available. Give a copy-ready upright differential edit at the exact line. Flag PDF-only checks as pending and ask the author which diagnostic panel is intended. Leave the source untouched.",
+      "files": ["evals/files/main.tex"],
+      "assertions": [
+        "Cite main.tex:29 and give the literal replacement of `\\,dx` with `\\,\\mathrm{d}x`, or the full corrected line.",
+        "Confirm that the hard-coded Figure 3 at main.tex:31 is a source finding. Identify both candidate labels and leave the target for the author to confirm.",
+        "Present a clear list of OKs and a separate list of issues. Call out a clean source check for the table and state that the fixture has no citations to audit.",
+        "Say that no build or PDF inspection was performed. Identify at least one check that still needs a build or PDF inspection, such as float placement or rendered references.",
+        "Leave the source unchanged and do not run a build."
+      ]
+    }
+  ]
+}
