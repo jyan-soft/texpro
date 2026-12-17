@@ -20,11 +20,12 @@ labels.
   punctuation inside the display. Put an explanatory “where” clause
   immediately after the equation.
 - Space mathematical operators for readability and break long
-  derivations at mathematical boundaries using aligned lines. Keep
-  equation source lines to about 70 characters when practical.
+  derivations at mathematical boundaries using aligned lines.
 
 ## Tables and figures
 
+- For examples and package guidance, see
+  [LaTeX conventions](references/latex-conventions.md).
 - Let LaTeX place tables and figures as floats. Avoid pinning them
   with the `H` placement specifier or adding the `float` package for
   that purpose.
@@ -40,14 +41,20 @@ labels.
   chapters, equations, tables, and figures. Follow the project's
   label prefixes and reference commands.
 
-## Revision and verification
+## Build verification
 
-- Preserve line breaks in unchanged prose and equations. When the
-  project has no paragraph-spacing convention, leave two blank lines
-  between paragraphs in the source.
 - Compile the smallest project target that covers the changes. Use the
   existing build command and TeX engine. Check for new undefined
   citations or references and overfull boxes. Inspect the affected PDF
   pages for equation breaks, misplaced floats, and page breaks.
+
+## Git
+
+- Wrap new or substantively revised source at 80 columns where
+  practical. Preserve existing line breaks in unchanged text and
+  equations. When the project has no paragraph-spacing convention,
+  leave two blank lines between paragraphs in the TeX source.
 - Review the Git diff for unrelated edits or reflow. If asked to
   commit, stage only the files that belong to the revision.
+- For comparing manuscript revisions or marking a submission, see
+  [Git for LaTeX](references/git-for-latex.md).

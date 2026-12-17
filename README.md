@@ -1,23 +1,45 @@
 # TexPro
 
-TexPro is an agent skill for editing LaTeX source and reviewing the
-resulting PDF. It covers equations, floats, tables, citations,
-cross-references, and focused Git diffs.
+TexPro helps an agent edit LaTeX source while preserving the project's
+style and keeping the revision easy to review. It covers equations,
+figures, tables, citations, cross-references, and build checks.
 
 ## Install for Codex
 
-From the root of an existing TexPro checkout, run:
+From the TexPro checkout, run the following in a Bash-compatible
+shell. Codex shares this installation across your projects.
 
 ```sh
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/texpro"
-cp SKILL.md "${CODEX_HOME:-$HOME/.codex}/skills/texpro/"
+mkdir -p "$HOME/.agents/skills/texpro"
+cp -R SKILL.md references "$HOME/.agents/skills/texpro/"
 ```
 
-Repeat the copy command after updating your checkout. Ask Codex to use
-`$texpro` when revising a `.tex` file or reviewing a LaTeX build.
+Repeat the copy command after updating the checkout. If the skill
+doesn't appear in Codex, restart Codex.
+[Codex skill documentation][codex]
 
-## References
+## Try it on a small LaTeX document
 
-- [Statistical Writing: LaTeX for Typesetting](https://statds.github.io/stat-writing/ch-tools.html#latex-for-typesetting)
-- [LaTeX Skill](https://github.com/indigoHatter/claude-latex-skill/blob/main/SKILL.md)
-- [LaTeX Mathematics Writing](https://github.com/amelieloher/math-paper-skills/blob/main/skills/latex-math-writing/SKILL.md)
+Open Codex in the checkout and try this prompt:
+
+> Use `$texpro` to update the table in `examples/revision.tex` to use
+> `booktabs` and replace the typed table number with a live reference.
+> Preserve the numbers and the surrounding text. Build with
+> `latexmk -pdf -outdir=build examples/revision.tex` and summarize the
+> checks you ran.
+
+The build requires a TeX distribution with `latexmk` and `booktabs`.
+After the edit, review the source diff and check that the table
+reference resolves in `build/revision.pdf`.
+
+## Background
+
+The conventions draw on [*Statistical Writing*][notes] by Elizabeth
+Schifano and Jun Yan. The [LaTeX conventions][latex] and
+[Git workflow][git] explain the choices and link to the relevant
+documentation.
+
+[codex]: https://learn.chatgpt.com/docs/build-skills
+[notes]: https://statds.github.io/stat-writing/ch-tools.html
+[latex]: references/latex-conventions.md
+[git]: references/git-for-latex.md
