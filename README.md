@@ -6,15 +6,15 @@ focused Git diffs.
 
 ## Install for Codex
 
+From the root of an existing TexPro checkout, run:
+
 ```sh
-git clone https://github.com/jyan-soft/texpro.git
-cd texpro
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/latex-editing"
 cp skills/latex-editing/SKILL.md "${CODEX_HOME:-$HOME/.codex}/skills/latex-editing/"
 ```
 
-To update, pull the latest changes and repeat the copy command. Ask Codex to
-use `$latex-editing` when revising a `.tex` file or reviewing a LaTeX build.
+Repeat the copy command after updating your checkout. Ask Codex to use
+`$latex-editing` when revising a `.tex` file or reviewing a LaTeX build.
 
 ## References
 
