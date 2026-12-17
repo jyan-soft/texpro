@@ -46,6 +46,14 @@ The build requires a TeX distribution with `latexmk` and `booktabs`.
 After the edit, review the source diff and check that the table
 reference resolves in `build/revision.pdf`.
 
+## Try a full manuscript audit
+
+For a broader exercise, see [`examples/pi-audit/`](examples/pi-audit/).
+It includes the webinar's intentionally rough Monte Carlo tutorial, its
+R script, bibliography, generated table and figures, and a compiled PDF.
+The folder README gives an audit prompt and build steps; `audit.md` contains
+reference findings to consult after your review.
+
 ## Background
 
 The conventions draw on [*Statistical Writing*][notes] by Elizabeth
