@@ -6,6 +6,9 @@ description: >-
   manuscript revisions and Git diffs in TeX projects.
 ---
 
+Author: Jun Yan  
+License: [GNU General Public License v3.0](LICENSE)
+
 # LaTeX Editing
 
 Follow the project's style, template, and build configuration. Use the

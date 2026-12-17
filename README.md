@@ -4,6 +4,13 @@ TexPro helps an agent edit LaTeX source while preserving the project's
 style and keeping the revision easy to review. It covers equations,
 figures, tables, citations, cross-references, and build checks.
 
+## Project information
+
+- Author: Jun Yan
+- Date: 2026-12-17
+- Version: 0.1.0 (preliminary)
+- License: [GNU General Public License v3.0](LICENSE)
+
 ## Install for Codex
 
 From the TexPro checkout, run the following in a Bash-compatible
@@ -11,7 +18,7 @@ shell. Codex shares this installation across your projects.
 
 ```sh
 mkdir -p "$HOME/.agents/skills/texpro"
-cp -R SKILL.md references "$HOME/.agents/skills/texpro/"
+cp -R SKILL.md LICENSE references "$HOME/.agents/skills/texpro/"
 ```
 
 Repeat the copy command after updating the checkout. If the skill
