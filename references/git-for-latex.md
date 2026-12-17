@@ -40,6 +40,14 @@ tag it locally if the author requests a submission tag.
 git tag -a submission-v1 -m "Initial submission" HEAD
 ```
 
+From the manuscript repository, compare the tagged source with the
+working copy of a standalone `main.tex` and compile the marked-up PDF.
+The tag name must match the submission you intend to compare.
+
+```sh
+latexdiff-vc --git --pdf -r submission-v1 main.tex
+```
+
 For a reviewer-facing PDF, `latexdiff` can mark changes between two
 TeX files. For a standalone document, run the following in a scratch
 directory with the two revisions and any required inputs. Compile
@@ -49,6 +57,11 @@ with the project's engine and inspect the PDF before sharing it.
 latexdiff old.tex revised.tex > redline.tex
 latexmk -pdf redline.tex
 ```
+
+Check that the markings show the intended insertions and deletions and
+that equations, references, and captions still render correctly. Share
+the checked redline alongside the clean manuscript and response letter
+when the venue asks for a marked copy.
 
 [`git tag` documentation][git-tag] · [`latexdiff` documentation][diff]
 

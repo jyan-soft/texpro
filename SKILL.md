@@ -1,9 +1,9 @@
 ---
 name: texpro
 description: >-
-  Edit LaTeX source and verify the PDF. Use for equations, figures,
-  tables, citations, cross-references, or focused Git diffs in TeX
-  projects.
+  Audit or edit LaTeX manuscripts and verify the PDF. Use for math
+  typography, tables, figures, citations, cross-references, or focused
+  manuscript revisions and Git diffs in TeX projects.
 ---
 
 # LaTeX Editing
@@ -11,7 +11,20 @@ description: >-
 Follow the project's style, template, and build configuration. Use the
 conventions below where the project leaves a choice open. Preserve the
 meaning of the mathematics and reuse established notation, macros, and
-labels.
+labels. Preserve definitions, claims, reported values, and citation
+targets during typesetting edits.
+
+## Inspect the manuscript
+
+- Read the main TeX file, its preamble, and the relevant included files.
+  Identify the document class, citation backend, figure sources, and build
+  target when they affect the task.
+- In an audit, leave the source untouched unless asked to edit. For each
+  finding, report the file and line, the issue, a minimal replacement, and
+  its expected effect on the PDF. Prioritize wrong references and ambiguous
+  notation. Flag anything that needs a build, PDF inspection, or the
+  author's judgment, such as an uncertain reference target or a proposed
+  change to a definition or claim.
 
 For task-specific checks, see
 [LaTeX conventions](references/latex-conventions.md).
@@ -24,6 +37,9 @@ For task-specific checks, see
   one there. Put an explanatory “where” clause immediately after
   the equation.
 - Use `$...$` for inline mathematics and define symbols at first use.
+  Keep variables in math mode, use named operators such as `\log` and
+  `\min`, and keep abbreviations upright, such as `\text{RMSE}` in math.
+  Use math minus signs for negative numbers in prose and ordinary table cells.
 - Space mathematical operators for readability and break long
   derivations at mathematical boundaries using aligned lines.
 
@@ -33,7 +49,8 @@ For task-specific checks, see
   with the `H` placement specifier or adding the `float` package for
   that purpose.
 - Use the `booktabs` rules `\toprule`, `\midrule`, and `\bottomrule`
-  in place of `\hline`.
+  in place of spreadsheet-style grids. Export line art in a vector
+  format directly from the plotting program when the source is available.
 
 ## Citations and cross-references
 
@@ -44,13 +61,22 @@ For task-specific checks, see
   chapters, equations, tables, and figures. Follow the project's
   label prefixes and reference commands.
 
+## Manuscript revisions
+
+- When asked to revise the writing as well as the source, lead with the
+  finding and identify the comparison and its setting before pointing to
+  a figure. Keep the claim within what the analysis supports.
+- For keywords or point-by-point replies tied to manuscript edits, see
+  [Manuscript revisions](references/manuscript-revisions.md).
+
 ## Build verification
 
 - Compile the smallest project target that covers the changes. Use the
   existing build command and TeX engine. Check the final log for
   undefined citations, undefined or duplicate labels, and overfull
   boxes. Inspect the affected PDF pages for equation breaks, misplaced
-  floats, and page breaks.
+  floats, and page breaks. Verify that revised references point to the
+  intended captions or headings and report checks run and checks pending.
 
 ## Git
 

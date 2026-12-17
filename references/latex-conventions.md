@@ -20,9 +20,33 @@ parentheses automatically.
 [Equations in *Statistical Writing*][equations]
 
 - Keep inline math on one source line and use slash notation or a
-  display for fractions that would interrupt the line height.
-- Use standard math operators such as `\exp` and `\Pr`, and keep
-  symbols in the correct mode throughout.
+  display for tall fractions. Preserve grouping, for example
+  `$(a+b)/(c+d)$`, and move the entire inline expression to the next
+  source line if needed for wrapping.
+- Use named operators such as `\log`, `\min`, `\exp`, and `\Pr` for
+  upright letters and operator spacing. Reuse established operator macros.
+  [AMS-LaTeX Reference Card, p. 3][ams-card]
+- Keep symbols such as `$n$` in math mode even in prose. Set abbreviations
+  in upright text, for example `\text{TP}` in an `amsmath` equation. Keep
+  descriptive subscripts upright when appropriate. Use a math minus in
+  ordinary prose and table cells, for example `$-0.24$`, and follow the
+  project's numeric-column syntax when it uses a package such as `siunitx`.
+- For an en dash joining surnames in LaTeX prose, use
+  `Kolmogorov--Smirnov`. Use upright differentials, as in
+  `\frac{\mathrm{d}f}{\mathrm{d}x}`, where the venue leaves the choice open.
+
+A `cases` display also completes its surrounding sentence. The conditions
+can be written as inequalities, with or without “if.”
+
+```latex
+Define the indicator by
+\[
+  I(x) = \begin{cases}
+    1, & x \ge 1, \\
+    0, & x < 1.
+  \end{cases}
+\]
+```
 
 ## Floats and tables
 
@@ -39,6 +63,10 @@ needed. When editing an existing document, check whether it already
 loads the package before changing the preamble.
 [`booktabs` package documentation][booktabs]
 
+Count columns from 1, including the stub column. In a table with one stub
+and two two-column groups, use `\cmidrule(lr){2-3}\cmidrule(lr){4-5}` below
+the group headings. The `(lr)` trims both ends to keep adjacent rules apart.
+
 - Use a caption that explains the table on its own. Place it above
   the table when the venue leaves placement open.
 - Omit vertical rules. Align comparable numeric entries on their
@@ -49,8 +77,10 @@ loads the package before changing the preamble.
 
 ## Figures
 
-- Prefer vector output for plots and diagrams. Retain the generating
-  code when the project manages the figure source.
+- Export line art as vector graphics, such as PDF, directly from the
+  plotting program. Putting a PNG in a PDF wrapper preserves its pixels.
+  Keep raster images when they are appropriate, such as screenshots, and
+  retain the generating code when the project manages the figure source.
 - Use `graphicx` where the project follows standard LaTeX figure
   inclusion. Trim excess margins and preserve the aspect ratio
   when resizing.
@@ -68,17 +98,32 @@ sentence and `\citep{key}` when the citation is parenthetical. Respect
 the citation commands provided by the project's class or bibliography
 package. [`natbib` package documentation][natbib]
 
+- Use `\citet{key1} and \citet{key2}` when the sentence needs a
+  conjunction. A single `\citet{key1,key2}` normally separates textual
+  citations with punctuation in author–year mode. For one grouped
+  parenthetical citation, use `\citep{key1,key2}`.
 - When editing a bibliography, keep existing citation keys stable and
   avoid duplicate entries. Verify imported metadata and include the
   fields required by the entry type and bibliography style.
 - Preserve capitalization that carries meaning, such as acronyms and
-  proper nouns, with BibTeX braces. Use the project's conventions for
-  title case and page ranges. [References][bibliography]
+  proper nouns, with BibTeX braces, as in
+  `title = {Comparing {MCMC} methods in {R}}`. Inspect the rendered
+  bibliography after importing metadata. Use the project's conventions
+  for title case and page ranges. [References][bibliography]
 - Follow the project's label prefixes and check label uniqueness
-  across the full document, including included files. Use `\eqref`
+  across the full document, including included files. Put a section
+  label just after its numbered heading and a float label just after
+  its caption. Use `\eqref`
   for equations when available and ties such as `Table~\ref{tab:id}`
   where the reference number should stay with its label.
   [Cross-references][cross-references]
+
+## Review drafts
+
+Use bold sparingly to keep emphasis informative. If the venue permits or
+requests line numbers, use the class option when available. Otherwise load
+`lineno` and enable `\linenumbers` for the review draft. Check that the
+numbers appear as intended in the PDF. [`lineno` documentation][lineno]
 
 ## Builds
 
@@ -96,3 +141,5 @@ pages to catch layout problems that compilation alone can miss.
 [booktabs]: https://ctan.org/pkg/booktabs
 [natbib]: https://ctan.org/pkg/natbib
 [latexmk]: https://ctan.org/pkg/latexmk
+[lineno]: https://ctan.org/pkg/lineno
+[ams-card]: https://www.math.brown.edu/johsilve/ReferenceCards/LaTeXRefCard.v2.0.pdf#page=3

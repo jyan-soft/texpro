@@ -22,6 +22,13 @@ doesn't appear in Codex, restart Codex.
 
 Open Codex in the checkout and try this prompt:
 
+> Use `$texpro` to audit `examples/revision.tex`. Give file and line
+> numbers, minimal replacements, and their expected effect on the PDF.
+> Leave the files untouched. Flag anything that needs a build or author
+> confirmation.
+
+Then ask it to apply the edits:
+
 > Use `$texpro` to update the table in `examples/revision.tex` to use
 > `booktabs` and replace the typed table number with a live reference.
 > Preserve the numbers and the surrounding text. Build with
