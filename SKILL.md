@@ -1,15 +1,20 @@
 ---
 name: texpro
 description: >-
-  Audit or edit LaTeX manuscripts and verify the PDF. Use for math
-  typography, tables, figures, citations, cross-references, or focused
-  manuscript revisions and Git diffs in TeX projects.
+  Audit LaTeX manuscripts, make technically grounded revisions, and verify
+  PDFs. Use for math typography, tables, figures, citations,
+  cross-references, and manuscript integrity. Not for general copyediting
+  or standalone typo checks.
+license: GPL-3.0-only
+metadata:
+  author: Jun Yan
 ---
 
-Author: Jun Yan  
-License: [GNU General Public License v3.0](LICENSE)
-
 # LaTeX Editing
+
+TexPro focuses on LaTeX and manuscript integrity: mathematical typesetting,
+tables, figures, citations, references, builds, and technically grounded
+revisions. It is not a general copyeditor or standalone typo checker.
 
 Follow the project's style, template, and build configuration. Use the
 conventions below where the project leaves a choice open. Preserve the
@@ -49,6 +54,13 @@ For task-specific checks, see
   Use math minus signs for negative numbers in prose and ordinary table cells.
 - Space mathematical operators for readability and break long
   derivations at mathematical boundaries using aligned lines.
+
+## Text spacing
+
+- Check spaces after periods in abbreviations. After a lowercase
+  abbreviation before a number, use `\@` or a control space (`\ `), as in
+  `sec.\@ 3.7`. Before a period that ends a sentence after an uppercase
+  acronym, use `\@`, as in `U.S.A\@.`
 
 ## Tables and figures
 
