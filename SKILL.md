@@ -1,5 +1,5 @@
 ---
-name: latex-editing
+name: texpro
 description: Edit LaTeX source and verify the PDF. Use for equations, figures, tables, citations, cross-references, or focused Git diffs in TeX projects.
 ---
 

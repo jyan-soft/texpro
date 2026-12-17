@@ -9,12 +9,12 @@ focused Git diffs.
 From the root of an existing TexPro checkout, run:
 
 ```sh
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/latex-editing"
-cp skills/latex-editing/SKILL.md "${CODEX_HOME:-$HOME/.codex}/skills/latex-editing/"
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/texpro"
+cp SKILL.md "${CODEX_HOME:-$HOME/.codex}/skills/texpro/"
 ```
 
 Repeat the copy command after updating your checkout. Ask Codex to use
-`$latex-editing` when revising a `.tex` file or reviewing a LaTeX build.
+`$texpro` when revising a `.tex` file or reviewing a LaTeX build.
 
 ## References
 
