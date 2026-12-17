@@ -89,6 +89,7 @@ For task-specific checks, see
   equations. When the project has no paragraph-spacing convention,
   leave two blank lines between paragraphs in the TeX source.
 - Review the Git diff for unrelated edits or reflow. If asked to
-  commit, stage only the files that belong to the revision.
+  commit, stage only the files that belong to the revision and follow
+  the repository's commit conventions.
 - For comparing manuscript revisions or marking a submission, see
   [Git for LaTeX](references/git-for-latex.md).
