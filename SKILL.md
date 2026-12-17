@@ -25,6 +25,10 @@ targets during typesetting edits.
   notation. Flag anything that needs a build, PDF inspection, or the
   author's judgment, such as an uncertain reference target or a proposed
   change to a definition or claim.
+- If only a PDF is available, cite the page and nearby text. Inspect
+  internal links and their targets when possible, and flag unlinked
+  references for source review. Report what passed, what needs fixing,
+  and what remains unverified.
 
 For task-specific checks, see
 [LaTeX conventions](references/latex-conventions.md).

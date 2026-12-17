@@ -118,6 +118,19 @@ package. [`natbib` package documentation][natbib]
   where the reference number should stay with its label.
   [Cross-references][cross-references]
 
+### Check references in a PDF
+
+Follow links to the referenced heading, caption, equation, or bibliography
+entry. If you cannot click through in a viewer, inspect the PDF's link
+annotations and destinations. For example, `qpdf --json demo.pdf` exposes
+link annotations and `pdfinfo -dests demo.pdf` lists named destinations.
+Check that the reference itself has a link and that the destination is the
+intended object.
+
+If other internal links work, flag an unlinked reference by page and quoted
+text. Source inspection is needed to tell whether the number was typed by
+hand or linking was disabled for that reference.
+
 ## Review drafts
 
 Use bold sparingly to keep emphasis informative. If the venue permits or
