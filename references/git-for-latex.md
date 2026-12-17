@@ -11,10 +11,16 @@ Follow the project's policy for generated figures and PDFs. Ignore
 local build byproducts such as TeX logs and auxiliary files.
 [*Statistical Writing* on Git][git-notes]
 
+- Follow the project’s file naming convention. Where it leaves a
+  choice, use lowercase names without spaces for new files.
+- When asked to commit, group related changes into small commits
+  and use commit messages that describe the change.
+
 From the manuscript repository, inspect both unstaged and staged
 changes for the file being revised.
 
 ```sh
+git status --short
 git diff -- main.tex
 git diff --word-diff -- main.tex
 git diff --cached -- main.tex

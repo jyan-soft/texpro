@@ -13,19 +13,22 @@ conventions below where the project leaves a choice open. Preserve the
 meaning of the mathematics and reuse established notation, macros, and
 labels.
 
+For task-specific checks, see
+[LaTeX conventions](references/latex-conventions.md).
+
 ## Equations
 
-- Use `$...$` for inline mathematics. Define symbols at first use and
-  integrate displayed equations into complete sentences, with
-  punctuation inside the display. Put an explanatory “where” clause
-  immediately after the equation.
+- Every displayed equation must be part of a complete sentence in the
+  surrounding prose. Never leave a display to stand on its own. Put
+  the comma or period inside the display when the sentence calls for
+  one there. Put an explanatory “where” clause immediately after
+  the equation.
+- Use `$...$` for inline mathematics and define symbols at first use.
 - Space mathematical operators for readability and break long
   derivations at mathematical boundaries using aligned lines.
 
 ## Tables and figures
 
-- For examples and package guidance, see
-  [LaTeX conventions](references/latex-conventions.md).
 - Let LaTeX place tables and figures as floats. Avoid pinning them
   with the `H` placement specifier or adding the `float` package for
   that purpose.
@@ -44,9 +47,10 @@ labels.
 ## Build verification
 
 - Compile the smallest project target that covers the changes. Use the
-  existing build command and TeX engine. Check for new undefined
-  citations or references and overfull boxes. Inspect the affected PDF
-  pages for equation breaks, misplaced floats, and page breaks.
+  existing build command and TeX engine. Check the final log for
+  undefined citations, undefined or duplicate labels, and overfull
+  boxes. Inspect the affected PDF pages for equation breaks, misplaced
+  floats, and page breaks.
 
 ## Git
 
