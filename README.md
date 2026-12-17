@@ -1,8 +1,8 @@
 # TexPro
 
-TexPro is an agent skill for editing LaTeX source and reviewing the resulting
-PDF. It covers equations, floats, tables, citations, cross-references, and
-focused Git diffs.
+TexPro is an agent skill for editing LaTeX source and reviewing the
+resulting PDF. It covers equations, floats, tables, citations,
+cross-references, and focused Git diffs.
 
 ## Install for Codex
 
